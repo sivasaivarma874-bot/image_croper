@@ -9,12 +9,31 @@ import { batchConvertImages, generateMultipleResolutions } from '@/utils/imagePr
 import { generateId } from '@/utils/fileHandler';
 import styles from './page.module.css';
 
-export default function Home() {
-  const [images, setImages] = useState([]);
-  const [isConverting, setIsConverting] = useState(false);
-  const [progress, setProgress] = useState(null);
+interface ImageData {
+  id: string;
+  originalFile: File;
+  converted: any;
+}
 
-  const handleFilesAdded = (files) => {
+interface ProgressData {
+  current: number;
+  total: number;
+}
+
+interface ConversionSettings {
+  format: string;
+  quality: number;
+  width: number;
+  height: number;
+  generateMultiple: boolean;
+}
+
+export default function Home() {
+  const [images, setImages] = useState<ImageData[]>([]);
+  const [isConverting, setIsConverting] = useState(false);
+  const [progress, setProgress] = useState<ProgressData | null>(null);
+
+  const handleFilesAdded = (files: File[]) => {
     const newImages = files.map((file) => ({
       id: generateId(),
       originalFile: file,
@@ -24,11 +43,11 @@ export default function Home() {
     setImages((prev) => [...prev, ...newImages]);
   };
 
-  const handleRemoveImage = (id) => {
+  const handleRemoveImage = (id: string) => {
     setImages((prev) => prev.filter((img) => img.id !== id));
   };
 
-  const handleConvert = async (settings) => {
+  const handleConvert = async (settings: ConversionSettings) => {
     setIsConverting(true);
     setProgress({ current: 0, total: images.length });
 
