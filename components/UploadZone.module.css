@@ -1,0 +1,99 @@
+.uploadZone {
+    margin-bottom: var(--spacing-xl);
+}
+
+.dropZone {
+    position: relative;
+    padding: var(--spacing-2xl);
+    text-align: center;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+.dropZone.dragging {
+    border-color: var(--primary);
+    background: hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.1);
+    transform: scale(1.02);
+    box-shadow: var(--glass-shadow), var(--shadow-glow);
+}
+
+.uploadIcon {
+    color: var(--primary);
+    animation: fadeIn var(--transition-slow) ease-out;
+}
+
+.dragging .uploadIcon {
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.uploadTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.uploadDescription {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.fileInput {
+    display: none;
+}
+
+.uploadHint {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: var(--spacing-md);
+}
+
+.errorMessage {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: hsla(0, 85%, 60%, 0.1);
+    border: 1px solid var(--error);
+    border-radius: var(--radius-md);
+    color: var(--error);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    animation: fadeIn var(--transition-base) ease-out;
+}
+
+.errorMessage svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.errorMessage pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+    .dropZone {
+        padding: var(--spacing-xl);
+        min-height: 250px;
+    }
+
+    .uploadIcon svg {
+        width: 48px;
+        height: 48px;
+    }
+
+    .uploadTitle {
+        font-size: 1.25rem;
+    }
+}

@@ -1,0 +1,151 @@
+.main {
+  min-height: 100vh;
+  padding: var(--spacing-xl) 0;
+  background:
+    radial-gradient(circle at 20% 20%, hsla(var(--primary-hue), 70%, 50%, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, hsla(200, 70%, 50%, 0.1) 0%, transparent 50%),
+    var(--bg-primary);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  animation: fadeIn var(--transition-slow) ease-out;
+}
+
+.title {
+  margin-bottom: var(--spacing-md);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.progress {
+  margin-bottom: var(--spacing-xl);
+  animation: fadeIn var(--transition-base) ease-out;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.progressText {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.progressPercentage {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: 4px;
+  transition: width var(--transition-base);
+  box-shadow: 0 0 10px hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.5);
+}
+
+.previewSection {
+  margin-bottom: var(--spacing-xl);
+}
+
+.sectionTitle {
+  font-size: 1.75rem;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-primary);
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.footer {
+  margin-top: var(--spacing-2xl);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.infoCard {
+  padding: var(--spacing-xl);
+}
+
+.infoCard h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--text-primary);
+}
+
+.infoCard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.infoCard li {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  padding-left: var(--spacing-md);
+  position: relative;
+}
+
+.infoCard li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.infoCard strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: var(--spacing-md) 0;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .previewGrid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .infoCard {
+    padding: var(--spacing-lg);
+  }
+}
