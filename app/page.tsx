@@ -77,7 +77,7 @@ export default function Home() {
                 height: settings.height,
               }
             );
-            converted = result.filter((r) => r.status === 'success');
+            converted = result.filter((r: any) => r.status === 'success');
           }
 
           updatedImages[i] = {
